@@ -1,0 +1,205 @@
+/* بهبودهای اضافی برای ریسپانسیو */
+.category-buttons-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.category-buttons {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 0 10px 15px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+    -webkit-overflow-scrolling: touch;
+}
+
+.category-buttons::-webkit-scrollbar {
+    height: 6px;
+}
+
+.category-buttons::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.category-buttons::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+.category-buttons::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-dark);
+}
+
+/* دکمه بارگذاری بیشتر */
+.load-more-container {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 0 20px;
+}
+
+.load-more-btn {
+    background: var(--gold-gradient);
+    color: var(--primary);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(200, 155, 60, 0.3);
+}
+
+.load-more-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(200, 155, 60, 0.4);
+}
+
+.load-more-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.load-more-btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.load-more-btn.loading:after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.no-products {
+    text-align: center;
+    padding: 60px 40px;
+    color: var(--text-light);
+    grid-column: 1 / -1;
+}
+
+.no-products i {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--accent);
+    opacity: 0.7;
+}
+
+.no-products p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.no-products-help {
+    font-size: 0.9rem !important;
+    color: var(--text-lighter);
+}
+
+/* استایل برای حالت لودینگ */
+.products-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top: 2px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 10px;
+}
+
+/* بهبود نمایش در صفحات بسیار کوچک */
+@media (max-width: 360px) {
+    .category-buttons {
+        gap: 8px;
+        padding: 0 5px 12px;
+    }
+    
+    .category-btn {
+        padding: 10px 16px;
+        font-size: 0.8rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    .load-more-btn {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+/* بهبود نمایش در تبلت‌های کوچک */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .category-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+    
+    .category-btn {
+        flex: 0 1 auto;
+    }
+}
+
+/* پشتیبانی از حالت چشمی‌دوستانه */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .menu-item:hover {
+        transform: none;
+    }
+}
+
+/* پشتیبانی از مرورگرهای قدیمی */
+@supports not (gap: 12px) {
+    .category-buttons {
+        margin: -6px;
+    }
+    
+    .category-btn {
+        margin: 6px;
+    }
+    
+    .menu-items {
+        margin: -15px;
+    }
+    
+    .menu-item {
+        margin: 15px;
+    }
+}
